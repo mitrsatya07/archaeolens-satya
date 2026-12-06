@@ -71,16 +71,16 @@ export function StoneTools({ progress }: { progress: React.MutableRefObject<numb
           {/* low field plinth */}
           <mesh position={[0, p.y + 0.45, 0]} receiveShadow>
             <cylinderGeometry args={[0.4, 0.5, 0.9, 20]} />
-            <meshStandardMaterial color="#b6a781" roughness={0.95} />
+            <meshStandardMaterial color={PALETTE.sand} roughness={0.95} />
           </mesh>
           <group ref={(n) => { refs.current[i] = n; }} position={[0, p.y + 1.1, 0]}>
             <mesh castShadow rotation={[0.2, 0, 0.1]}>
               <ToolGeometry kind={p.kind} />
               <meshStandardMaterial
-                color={i % 2 ? "#7d7469" : "#5f5341"}
+                color={i % 2 ? PALETTE.stone : PALETTE.soil}
                 roughness={0.9}
                 flatShading
-                emissive="#a85b3c"
+                emissive={PALETTE.terracotta}
                 emissiveIntensity={0}
               />
             </mesh>
@@ -103,31 +103,31 @@ export function FieldRecording({ progress }: { progress: React.MutableRefObject<
       {/* open field notebook */}
       <mesh position={[-0.9, 0.9, 0]} rotation={[-Math.PI / 2.2, 0, 0.1]}>
         <boxGeometry args={[1.3, 0.9, 0.04]} />
-        <meshStandardMaterial color="#f2e7cd" roughness={0.9} />
+        <meshStandardMaterial color={PALETTE.silver} roughness={0.9} />
       </mesh>
       <mesh position={[0.5, 0.88, 0]} rotation={[-Math.PI / 2.2, 0, -0.08]}>
         <boxGeometry args={[1.3, 0.9, 0.04]} />
-        <meshStandardMaterial color="#e8dcc0" roughness={0.9} />
+        <meshStandardMaterial color={PALETTE.lavender} roughness={0.9} />
       </mesh>
       {/* 10 cm scale bar */}
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} position={[-0.6 + i * 0.4, 0.42, 1.2]}>
           <boxGeometry args={[0.4, 0.06, 0.1]} />
-          <meshStandardMaterial color={i % 2 ? "#2b2418" : "#f2e7cd"} roughness={0.8} />
+          <meshStandardMaterial color={i % 2 ? PALETTE.ink : PALETTE.silver} roughness={0.8} />
         </mesh>
       ))}
       {/* photograph frames */}
       {[-2.6, 2.6].map((x, i) => (
         <mesh key={x} position={[x, 1.3, -0.6 - i]} rotation={[0, x > 0 ? -0.4 : 0.4, 0]}>
           <planeGeometry args={[1.5, 1.05]} />
-          <meshBasicMaterial color="#efe7d5" transparent opacity={0.55} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={PALETTE.silver} transparent opacity={0.55} side={THREE.DoubleSide} />
         </mesh>
       ))}
       {/* coordinate markers */}
       {[[-2, 0, 2], [2, 0, 2], [-2, 0, -2], [2, 0, -2]].map((p, i) => (
         <mesh key={i} position={[p[0], 0.25, p[2]]}>
           <cylinderGeometry args={[0.02, 0.02, 0.5, 6]} />
-          <meshStandardMaterial color="#4c4335" />
+          <meshStandardMaterial color={PALETTE.deepSoil} />
         </mesh>
       ))}
     </group>
@@ -160,7 +160,7 @@ export function IndexMarkers({ progress }: { progress: React.MutableRefObject<nu
       {marks.map((m, i) => (
         <mesh key={i} position={[m.x, m.y + 0.6, m.z]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.35, 0.5, 24]} />
-          <meshBasicMaterial color="#a85b3c" transparent opacity={0.55} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={PALETTE.terracotta} transparent opacity={0.55} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>
@@ -193,7 +193,7 @@ export function ArchiveFragments({ progress }: { progress: React.MutableRefObjec
       {sheets.map((sh, i) => (
         <mesh key={i} position={sh.pos} rotation={sh.rot} scale={sh.scale}>
           <planeGeometry args={[1.4, 1.9]} />
-          <meshBasicMaterial color="#f4ecdb" transparent opacity={0.4} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={PALETTE.lavender} transparent opacity={0.4} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>

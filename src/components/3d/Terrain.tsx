@@ -47,7 +47,7 @@ export function Particles({ count = 220 }: { count?: number }) {
 
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial size={0.07} color="#a08b60" transparent opacity={0.42} sizeAttenuation depthWrite={false} />
+      <pointsMaterial size={0.07} color={PALETTE.line} transparent opacity={0.42} sizeAttenuation depthWrite={false} />
     </points>
   );
 }

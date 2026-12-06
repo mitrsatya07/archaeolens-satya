@@ -84,7 +84,7 @@ export function GISScene({ progress }: { progress: React.MutableRefObject<number
 
       <line>
         <primitive object={river} attach="geometry" />
-        <lineBasicMaterial color="#5e7f8a" transparent opacity={0.8} />
+        <lineBasicMaterial color={PALETTE.lavender} transparent opacity={0.8} />
       </line>
 
       <line>
@@ -93,7 +93,7 @@ export function GISScene({ progress }: { progress: React.MutableRefObject<number
       </line>
 
       {/* coordinate grid */}
-      <gridHelper args={[70, 28, PALETTE.line, "#b6a57f"]} position={[0, 0.02, 0]} />
+      <gridHelper args={[70, 28, PALETTE.line, PALETTE.sand]} position={[0, 0.02, 0]} />
 
       {/* archaeological site markers */}
       {sitePoints.map((p, i) => (

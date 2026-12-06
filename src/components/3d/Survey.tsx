@@ -88,7 +88,7 @@ export function SurveyFinds({ progress }: { progress: React.MutableRefObject<num
             <dodecahedronGeometry args={[0.36, 0]} />
           )}
           <meshStandardMaterial
-            color={f.kind === "sherd" ? PALETTE.terracotta : f.kind === "flake" ? "#7d7469" : "#5f5341"}
+            color={f.kind === "sherd" ? PALETTE.terracotta : f.kind === "flake" ? PALETTE.stone : PALETTE.soil}
             roughness={0.95}
             flatShading
           />
@@ -100,7 +100,7 @@ export function SurveyFinds({ progress }: { progress: React.MutableRefObject<num
         <group key={`p${i}`} position={p}>
           <mesh position={[0, 0.45, 0]}>
             <cylinderGeometry args={[0.025, 0.025, 0.9, 6]} />
-            <meshStandardMaterial color="#4c4335" roughness={0.9} />
+            <meshStandardMaterial color={PALETTE.deepSoil} roughness={0.9} />
           </mesh>
           <mesh position={[0, 0.95, 0]} rotation={[0, 0.4, 0]}>
             <boxGeometry args={[0.28, 0.18, 0.01]} />
@@ -132,7 +132,7 @@ export function SiteFeatures({ progress }: { progress: React.MutableRefObject<nu
       {walls.map((w, i) => (
         <mesh key={i} position={w.pos} rotation={[0, w.rot, 0]}>
           <boxGeometry args={w.size} />
-          <meshStandardMaterial color="#9c8c6d" roughness={1} flatShading />
+          <meshStandardMaterial color={PALETTE.soil} roughness={1} flatShading />
         </mesh>
       ))}
     </group>

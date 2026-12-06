@@ -103,12 +103,15 @@ export const within = (t: number, start: number, end: number) =>
   THREE.MathUtils.clamp((t - start) / (end - start || 1), 0, 1);
 
 export const PALETTE = {
-  paper: "#e9dfc9",
-  sand: "#cdbb98",
-  soil: "#8f7a54",
-  deepSoil: "#6b5a38",
-  terracotta: "#9a5b3c",
-  ink: "#2b2418",
-  line: "#8a744f",
-  chalk: "#f2e7cd",
+  paper: "#E5E4E2",
+  sand: "#D1CFCD",
+  soil: "#876B55",
+  deepSoil: "#493328",
+  terracotta: "#6F4E37",
+  ink: "#30241D",
+  line: "#9B8FA6",
+  chalk: "#E6E0F0",
+  silver: "#E5E4E2",
+  lavender: "#E6E0F0",
+  stone: "#817C7A",
 };

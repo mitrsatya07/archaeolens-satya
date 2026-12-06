@@ -6,9 +6,9 @@ import * as THREE from "three";
 import { PALETTE, band, within } from "./util";
 
 const STRATA = [
-  { y: -0.22, h: 0.26, c: "#a58f68" },
-  { y: -0.48, h: 0.26, c: "#8f7a54" },
-  { y: -0.74, h: 0.26, c: "#79653f" },
+  { y: -0.22, h: 0.26, c: PALETTE.soil },
+  { y: -0.48, h: 0.26, c: PALETTE.terracotta },
+  { y: -0.74, h: 0.26, c: PALETTE.deepSoil },
   { y: -1.0, h: 0.26, c: PALETTE.deepSoil },
 ];
 

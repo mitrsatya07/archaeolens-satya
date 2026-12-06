@@ -47,9 +47,9 @@ export function ArchaeologyScene({
   return (
     <>
       <fog attach="fog" args={[PALETTE.paper, 26, 130]} />
-      <ambientLight intensity={0.78} color="#fff4dd" />
-      <directionalLight position={[14, 22, 8]} intensity={1.5} color="#ffe9c4" />
-      <directionalLight position={[-12, 8, -40]} intensity={0.45} color="#d8c8a0" />
+      <ambientLight intensity={0.78} color={PALETTE.chalk} />
+      <directionalLight position={[14, 22, 8]} intensity={1.5} color={PALETTE.silver} />
+      <directionalLight position={[-12, 8, -40]} intensity={0.45} color={PALETTE.lavender} />
 
       <CameraController
         progress={progress}

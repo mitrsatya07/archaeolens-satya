@@ -104,7 +104,7 @@ export function Artifact({ progress }: { progress: React.MutableRefObject<number
       )}
 
       <lineSegments ref={wire} geometry={wireGeo}>
-        <lineBasicMaterial color="#4b6d63" transparent opacity={0} />
+        <lineBasicMaterial color={PALETTE.line} transparent opacity={0} />
       </lineSegments>
 
       <points ref={cloud} geometry={cloudGeo}>
@@ -114,13 +114,13 @@ export function Artifact({ progress }: { progress: React.MutableRefObject<number
       {/* scanning plane */}
       <mesh ref={scanner} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.45, 0.72, 40]} />
-        <meshBasicMaterial color="#5e8377" transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} />
+        <meshBasicMaterial color={PALETTE.lavender} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
 
       {/* pedestal shadow-catcher disc */}
       <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.9, 32]} />
-        <meshBasicMaterial color="#8a7550" transparent opacity={0.18} />
+        <meshBasicMaterial color={PALETTE.soil} transparent opacity={0.18} />
       </mesh>
     </group>
   );
@@ -159,7 +159,7 @@ export function AnalysisOverlay({ progress }: { progress: React.MutableRefObject
     <group ref={group} position={[0, 1.2, -52]}>
       {axes.map((g, i) => (
         <lineSegments key={i} geometry={g}>
-          <lineBasicMaterial color="#4b6d63" transparent opacity={0} />
+          <lineBasicMaterial color={PALETTE.line} transparent opacity={0} />
         </lineSegments>
       ))}
       {/* reference points */}
@@ -172,7 +172,7 @@ export function AnalysisOverlay({ progress }: { progress: React.MutableRefObject
       {/* classification grid plane behind the object */}
       <mesh position={[0, 0.1, -1.4]}>
         <planeGeometry args={[3.2, 2.4, 8, 6]} />
-        <meshBasicMaterial color="#6f6350" wireframe transparent opacity={0} />
+        <meshBasicMaterial color={PALETTE.line} wireframe transparent opacity={0} />
       </mesh>
     </group>
   );
